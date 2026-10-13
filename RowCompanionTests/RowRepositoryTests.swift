@@ -281,6 +281,7 @@ final class ProjectLibraryTests: XCTestCase {
             XCTAssertEqual(try reopened.librarySummaries().first?.status, .archived)
             let context = ModelContext(reopened.container)
             XCTAssertEqual(try context.fetch(FetchDescriptor<StoredStoreInfo>()).first?.schemaVersion, RowStoreFactory.schemaVersion)
+            XCTAssertEqual(try context.fetch(FetchDescriptor<StoredStoreInfo>()).first?.schemaVersion, 8)
             try reopened.deleteProject(id, confirmed: true)
             XCTAssertTrue(try context.fetch(FetchDescriptor<StoredLibraryEntry>()).isEmpty)
         }
