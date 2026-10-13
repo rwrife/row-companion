@@ -56,6 +56,9 @@
 		F10000000000000000000018 /* SyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000018 /* SyncModels.swift */; };
 		F10000000000000000000019 /* SyncPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000019 /* SyncPolicy.swift */; };
 		F1000000000000000000001A /* SyncPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000000000000000000001A /* SyncPolicyTests.swift */; };
+		F1000000000000000000001F /* DocumentAnnotations.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000000000000000000001F /* DocumentAnnotations.swift */; };
+		F10000000000000000000020 /* AnnotationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000020 /* AnnotationRepository.swift */; };
+		F10000000000000000000021 /* AnnotationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000021 /* AnnotationTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -128,6 +131,9 @@
 		E10000000000000000000018 /* SyncModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncModels.swift; sourceTree = "<group>"; };
 		E10000000000000000000019 /* SyncPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncPolicy.swift; sourceTree = "<group>"; };
 		E1000000000000000000001A /* SyncPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncPolicyTests.swift; sourceTree = "<group>"; };
+		E1000000000000000000001F /* DocumentAnnotations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentAnnotations.swift; sourceTree = "<group>"; };
+		E10000000000000000000020 /* AnnotationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationRepository.swift; sourceTree = "<group>"; };
+		E10000000000000000000021 /* AnnotationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnotationTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -204,6 +210,7 @@
 				E10000000000000000000014 /* CounterTests.swift */,
 				E10000000000000000000017 /* ProjectDetailsTests.swift */,
 				E1000000000000000000001A /* SyncPolicyTests.swift */,
+				E10000000000000000000021 /* AnnotationTests.swift */,
 				E30000000000000000000008 /* ViewportClampTests.swift */,
 				E30000000000000000000009 /* PDFImportTests.swift */,
 				E3000000000000000000000A /* ReferenceStateTests.swift */,
@@ -237,6 +244,7 @@
 				E10000000000000000000015 /* ProjectDetails.swift */,
 				E10000000000000000000018 /* SyncModels.swift */,
 				E10000000000000000000019 /* SyncPolicy.swift */,
+				E1000000000000000000001F /* DocumentAnnotations.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -252,6 +260,7 @@
 				E1000000000000000000000F /* CheckpointRepository.swift */,
 				E10000000000000000000013 /* CounterRepository.swift */,
 				E10000000000000000000016 /* DetailsRepository.swift */,
+				E10000000000000000000016 /* AnnotationRepository.swift */,
 			);
 			path = Persistence;
 			sourceTree = "<group>";
@@ -447,6 +456,8 @@
 				F10000000000000000000016 /* DetailsRepository.swift in Sources */,
 				F10000000000000000000018 /* SyncModels.swift in Sources */,
 				F10000000000000000000019 /* SyncPolicy.swift in Sources */,
+				F1000000000000000000001F /* DocumentAnnotations.swift in Sources */,
+				F10000000000000000000020 /* AnnotationRepository.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -465,6 +476,7 @@
 				F10000000000000000000014 /* CounterTests.swift in Sources */,
 				F10000000000000000000017 /* ProjectDetailsTests.swift in Sources */,
 				F1000000000000000000001A /* SyncPolicyTests.swift in Sources */,
+				F10000000000000000000021 /* AnnotationTests.swift in Sources */,
 				F30000000000000000000008 /* ViewportClampTests.swift in Sources */,
 				F30000000000000000000009 /* PDFImportTests.swift in Sources */,
 				F3000000000000000000000A /* ReferenceStateTests.swift in Sources */,
