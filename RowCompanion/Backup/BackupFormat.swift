@@ -84,8 +84,9 @@ public enum BackupFormat {
     /// v2 adds `checkpoints` (issue #18). v3 adds `counters` and
     /// `counterEvents` (issue #16); older manifests decode as empty.
     /// v4 is reserved for the in-flight annotations branch; v5 adds
-    /// `details` (issue #20); older manifests decode as empty.
-    public static let schemaVersion = 5
+    /// `details` (issue #20); v6 is reserved for the in-flight photos branch;
+    /// v7 adds shaping reminders. Older manifests decode as empty.
+    public static let schemaVersion = 7
     /// Restores refuse manifests stamped by a future schema (fail closed).
     public static let minimumSupportedVersion = 1
     /// Combined file-size cap for a staged restore (PLAN.md: 200 MiB).
@@ -185,6 +186,17 @@ public enum BackupFormat {
         public var value: ProjectDetails
     }
 
+    public struct ReminderSnapshot: Codable, Equatable, Sendable {
+        public var id: UUID
+        public var pieceID: UUID
+        public var instruction: String
+        public var interval: Int?
+        public var startRow: Int
+        public var endRow: Int?
+        /// Reminder lists order by createdAt; a restore must preserve it.
+        public var createdAt: Date
+    }
+
     /// The versioned manifest written at export time.
     public struct Manifest: Codable, Equatable, Sendable {
         public var schemaVersion: Int
@@ -199,15 +211,17 @@ public enum BackupFormat {
         public var counters: [CounterSnapshot]
         public var counterEvents: [CounterEventSnapshot]
         public var details: [DetailsSnapshot]
+        public var reminders: [ReminderSnapshot]
 
         enum CodingKeys: String, CodingKey {
             case schemaVersion, createdAt, includesOriginals, project, pieces, events, documents, references, checkpoints
-            case counters, counterEvents, details
+            case counters, counterEvents, details, reminders
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
-            schemaVersion = try container.decode(Int.self, forKey: .schemaVersion)
+            let stampedVersion = try container.decode(Int.self, forKey: .schemaVersion)
+            schemaVersion = stampedVersion
             createdAt = try container.decode(Date.self, forKey: .createdAt)
             includesOriginals = try container.decode(Bool.self, forKey: .includesOriginals)
             project = try container.decode(ProjectSnapshot.self, forKey: .project)
@@ -219,6 +233,10 @@ public enum BackupFormat {
             counters = try container.decodeIfPresent([CounterSnapshot].self, forKey: .counters) ?? []
             counterEvents = try container.decodeIfPresent([CounterEventSnapshot].self, forKey: .counterEvents) ?? []
             details = try container.decodeIfPresent([DetailsSnapshot].self, forKey: .details) ?? []
+            details = try container.decodeIfPresent([DetailsSnapshot].self, forKey: .details) ?? []
+            reminders = stampedVersion >= 7
+                ? try container.decode([ReminderSnapshot].self, forKey: .reminders)
+                : try container.decodeIfPresent([ReminderSnapshot].self, forKey: .reminders) ?? []
         }
 
         public init(
@@ -233,7 +251,8 @@ public enum BackupFormat {
             checkpoints: [CheckpointSnapshot] = [],
             counters: [CounterSnapshot] = [],
             counterEvents: [CounterEventSnapshot] = [],
-            details: [DetailsSnapshot] = []
+            details: [DetailsSnapshot] = [],
+            reminders: [ReminderSnapshot] = []
         ) {
             self.schemaVersion = schemaVersion
             self.createdAt = createdAt
@@ -247,6 +266,7 @@ public enum BackupFormat {
             self.counters = counters
             self.counterEvents = counterEvents
             self.details = details
+            self.reminders = reminders
         }
     }
 
@@ -325,6 +345,10 @@ public enum BackupFormat {
         for checkpoint in manifest.checkpoints where !seenCheckpointIDs.insert(checkpoint.id).inserted {
             throw BackupError.duplicateID(kind: "checkpoint", id: checkpoint.id.uuidString)
         }
+        var seenReminderIDs: Set<UUID> = []
+        for reminder in manifest.reminders where !seenReminderIDs.insert(reminder.id).inserted {
+            throw BackupError.duplicateID(kind: "shaping reminder", id: reminder.id.uuidString)
+        }
 
         // --- Project + reference integrity ---------------------------------
         for piece in manifest.pieces where piece.projectID != manifest.project.id {
@@ -363,6 +387,23 @@ public enum BackupFormat {
                 throw BackupError.invalidCountOrHistory(detail: "invalid checkpoint")
             }
             checkpointNames[checkpoint.pieceID, default: []].append(checkpoint.name.trimmingCharacters(in: .whitespacesAndNewlines))
+        }
+
+        // --- Shaping reminders (issue #15, backup schema v7) ----------------
+        for reminder in manifest.reminders {
+            guard seenPieceIDs.contains(reminder.pieceID) else {
+                throw BackupError.danglingReference(kind: "piece", id: reminder.pieceID.uuidString)
+            }
+            // Re-run the exact authoring rules on the snapshot, so a
+            // hand-edited manifest cannot persist a reminder the UI would
+            // have refused (same fail-closed posture as checkpoints).
+            let problems = ReminderRules.validationProblems(for: ShapingReminderRecord(
+                id: reminder.id, pieceID: reminder.pieceID, instruction: reminder.instruction,
+                interval: reminder.interval, startRow: reminder.startRow, endRow: reminder.endRow
+            ))
+            guard problems.isEmpty else {
+                throw BackupError.invalidCountOrHistory(detail: "invalid reminder")
+            }
         }
 
         // --- Named counters (issue #16) -------------------------------------
@@ -686,6 +727,14 @@ public enum BackupFormat {
         let details = manifest.details.map { entry in
             DetailsSnapshot(ownerID: mapped(entry.ownerID), isPieceOverride: entry.isPieceOverride, value: entry.value)
         }
+        let reminders = manifest.reminders.map { reminder in
+            ReminderSnapshot(
+                id: mapped(reminder.id), pieceID: mapped(reminder.pieceID),
+                instruction: reminder.instruction, interval: reminder.interval,
+                startRow: reminder.startRow, endRow: reminder.endRow,
+                createdAt: reminder.createdAt
+            )
+        }
         let bytes = Dictionary(uniqueKeysWithValues: validated.documentBytes.map { (mapped($0.key), $0.value) })
         return ProjectSnapshotBundle(
             manifest: Manifest(
@@ -701,6 +750,8 @@ public enum BackupFormat {
                 counters: counters,
                 counterEvents: counterEvents,
                 details: details
+                details: details,
+                reminders: reminders
             ),
             documentBytes: bytes
         )
