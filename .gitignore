@@ -30,3 +30,4 @@ __pycache__/
 # Keep project sources, Package.resolved, fixtures and docs visible.
 .worktrees/
 
+.worktrees/
