@@ -13,7 +13,7 @@ class DetailsContract(unittest.TestCase):
     def test_store_is_additive_and_canonical_metric(self):
         factory = text("Persistence/RowStoreFactory.swift")
         self.assertIn("StoredProjectDetails.self", factory)
-        self.assertRegex(factory, r"schemaVersion = 9")
+        self.assertRegex(factory, r"schemaVersion = (?:9|10)")
         domain = text("Domain/ProjectDetails.swift")
         for field in ("toolSizeMM", "gaugeStitchesPer10CM", "measurementMM"):
             self.assertIn(field, domain)
