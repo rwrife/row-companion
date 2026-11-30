@@ -28,3 +28,5 @@ local-data/
 __pycache__/
 *.py[cod]
 # Keep project sources, Package.resolved, fixtures and docs visible.
+.worktrees/
+
