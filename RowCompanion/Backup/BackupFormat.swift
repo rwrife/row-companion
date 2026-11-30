@@ -82,12 +82,9 @@ public enum BackupError: Error, Equatable, Sendable {
 public enum BackupFormat {
     /// Manifest schema version written into every snapshot.
     /// v2 adds `checkpoints` (issue #18). v3 adds `counters` and
-    /// `counterEvents` (issue #16); older manifests decode as empty.
-    /// v4 is reserved for the in-flight annotations branch; v5 adds
-    /// `details` (issue #20); older manifests decode as empty.
+    /// `counterEvents` (issue #16). v4 adds `annotations` (issue #17).
+    /// v5 adds `details` (issue #20); older manifests decode as empty.
     public static let schemaVersion = 5
-    /// v4 adds `annotations` (issue #17); older manifests decode as empty.
-    public static let schemaVersion = 4
     /// Restores refuse manifests stamped by a future schema (fail closed).
     public static let minimumSupportedVersion = 1
     /// Combined file-size cap for a staged restore (PLAN.md: 200 MiB).
@@ -185,6 +182,8 @@ public enum BackupFormat {
         public var ownerID: UUID
         public var isPieceOverride: Bool
         public var value: ProjectDetails
+    }
+
     /// Issue #17: page/position-anchored bookmark, highlight or note. Like
     /// references, anchored to the *document*, never stored into PDF bytes.
     public struct AnnotationSnapshot: Codable, Equatable, Sendable {
@@ -211,15 +210,11 @@ public enum BackupFormat {
         public var counters: [CounterSnapshot]
         public var counterEvents: [CounterEventSnapshot]
         public var details: [DetailsSnapshot]
-
-        enum CodingKeys: String, CodingKey {
-            case schemaVersion, createdAt, includesOriginals, project, pieces, events, documents, references, checkpoints
-            case counters, counterEvents, details
         public var annotations: [AnnotationSnapshot]
 
         enum CodingKeys: String, CodingKey {
             case schemaVersion, createdAt, includesOriginals, project, pieces, events, documents, references, checkpoints
-            case counters, counterEvents, annotations
+            case counters, counterEvents, details, annotations
         }
 
         public init(from decoder: Decoder) throws {
@@ -251,7 +246,7 @@ public enum BackupFormat {
             checkpoints: [CheckpointSnapshot] = [],
             counters: [CounterSnapshot] = [],
             counterEvents: [CounterEventSnapshot] = [],
-            details: [DetailsSnapshot] = []
+            details: [DetailsSnapshot] = [],
             annotations: [AnnotationSnapshot] = []
         ) {
             self.schemaVersion = schemaVersion
@@ -723,6 +718,7 @@ public enum BackupFormat {
         }
         let details = manifest.details.map { entry in
             DetailsSnapshot(ownerID: mapped(entry.ownerID), isPieceOverride: entry.isPieceOverride, value: entry.value)
+        }
         let annotations = manifest.annotations.map { annotation in
             AnnotationSnapshot(id: mapped(annotation.id), documentID: mapped(annotation.documentID),
                                kind: annotation.kind, title: annotation.title,
@@ -743,7 +739,7 @@ public enum BackupFormat {
                 checkpoints: checkpoints,
                 counters: counters,
                 counterEvents: counterEvents,
-                details: details
+                details: details,
                 annotations: annotations
             ),
             documentBytes: bytes
