@@ -260,7 +260,7 @@
 				E1000000000000000000000F /* CheckpointRepository.swift */,
 				E10000000000000000000013 /* CounterRepository.swift */,
 				E10000000000000000000016 /* DetailsRepository.swift */,
-				E10000000000000000000016 /* AnnotationRepository.swift */,
+				E10000000000000000000019 /* AnnotationRepository.swift */,
 			);
 			path = Persistence;
 			sourceTree = "<group>";

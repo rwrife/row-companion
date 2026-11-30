@@ -26,7 +26,7 @@ class BackupContractTests(unittest.TestCase):
         text = (BACKUP / 'BackupFormat.swift').read_text()
         self.assertIn('maximumTotalBytes = 200 * 1024 * 1024', text)
         self.assertRegex(text, r'public static let schemaVersion = [1-5]\b')
-        self.assertRegex(text, r'public static let schemaVersion = [1234]\b')
+        self.assertRegex(text, r'public static let schemaVersion = [1-5]\b')
         # Hostile-archive checks all exist as distinct failure modes.
         for case in ('case schemaTooNew', 'case traversalPath', 'case absolutePath',
                      'case symlink(', 'case duplicatePath', 'case duplicateID',

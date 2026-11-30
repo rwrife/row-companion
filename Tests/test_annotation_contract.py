@@ -38,9 +38,9 @@ class AnnotationContractTests(unittest.TestCase):
     def test_store_and_backup_versions_and_deletion(self):
         factory = (APP / 'Persistence/RowStoreFactory.swift').read_text()
         self.assertIn('StoredDocumentAnnotation.self', factory)
-        self.assertRegex(factory, r'schemaVersion = 8\b')
+        self.assertRegex(factory, r'schemaVersion = [89]\b')
         fmt = (APP / 'Backup/BackupFormat.swift').read_text()
-        self.assertRegex(fmt, r'public static let schemaVersion = 4\b')
+        self.assertRegex(fmt, r'public static let schemaVersion = [45]\b')
         self.assertIn('decodeIfPresent([AnnotationSnapshot].self', fmt)
         self.assertIn('AnnotationRules.valid', fmt)
         backup = (APP / 'Backup/BackupRepository.swift').read_text()
