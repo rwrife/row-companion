@@ -44,6 +44,7 @@ Not MVP: automatic stitch recognition, pattern generation, OCR, audio/voice cont
 - Versioned JSON progress export and user-owned folder backup (manifest + optional PDF copies). Validate hashes, sizes, paths, schema, and row-event consistency before restore. No archive parser required in MVP. Import creates new IDs with a preview; failures leave existing data unchanged. No silent merge.
 - Project deletion confirms loss and removes app-owned PDFs; user-exported files and OS/device backups remain outside the app's deletion control. Explain OS backups separately from app-cloud-sync behavior; do not promise secure erasure.
 - Accessibility: VoiceOver labels and completed-versus-next row announcements, Dynamic Type including accessibility sizes, 44-point minimum targets, non-color status, Reduce Motion, keyboard/Switch Control operation, and no mandatory gestures. Image-only PDFs are not inherently accessible; editable text notes are the fallback, not an OCR claim.
+- Issue #6 evidence boundaries and the exact physical-device record template are in [Docs/VERIFICATION.md](Docs/VERIFICATION.md) and [Docs/PHYSICAL_DEVICE_EVIDENCE.md](Docs/PHYSICAL_DEVICE_EVIDENCE.md).
 
 ## Development quickstart
 

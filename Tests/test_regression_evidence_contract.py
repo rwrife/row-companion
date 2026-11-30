@@ -45,6 +45,31 @@ class RegressionEvidenceContractTests(unittest.TestCase):
         self.assertNotIn("com.apple.developer.icloud", project)
         self.assertNotIn("CloudKit", project)
 
+    def test_physical_device_evidence_record_is_explicit_not_inferred(self):
+        verification = (ROOT / "Docs/VERIFICATION.md").read_text()
+        evidence = (ROOT / "Docs/PHYSICAL_DEVICE_EVIDENCE.md").read_text()
+        for required in (
+            "Commit SHA:",
+            "Xcode/build number:",
+            "Device model:",
+            "iOS and assistive-technology version:",
+            "Steps:",
+            "Observed outcome:",
+        ):
+            self.assertIn(required, evidence)
+        for required in (
+            "VoiceOver",
+            "Lock, background/foreground",
+            "third-party cloud provider",
+            "Switch Control",
+            "Reduce Motion",
+            "Airplane mode",
+        ):
+            self.assertIn(required, evidence)
+        self.assertIn("physical-device", verification)
+        self.assertIn("Not recorded", evidence)
+        self.assertIn("Outstanding", evidence)
+
 
 if __name__ == "__main__":
     unittest.main()
