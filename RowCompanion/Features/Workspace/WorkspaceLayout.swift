@@ -388,6 +388,7 @@ private struct ControlPane: View {
     private struct ControlScrollGeometry: Equatable {
         let offset: Double
         let maximumOffset: Double
+    }
 
     private func countersSection() -> some View {
         VStack(alignment: .leading, spacing: 8) {
