@@ -233,7 +233,6 @@ public enum BackupFormat {
             counters = try container.decodeIfPresent([CounterSnapshot].self, forKey: .counters) ?? []
             counterEvents = try container.decodeIfPresent([CounterEventSnapshot].self, forKey: .counterEvents) ?? []
             details = try container.decodeIfPresent([DetailsSnapshot].self, forKey: .details) ?? []
-            details = try container.decodeIfPresent([DetailsSnapshot].self, forKey: .details) ?? []
             reminders = stampedVersion >= 7
                 ? try container.decode([ReminderSnapshot].self, forKey: .reminders)
                 : try container.decodeIfPresent([ReminderSnapshot].self, forKey: .reminders) ?? []
@@ -749,7 +748,6 @@ public enum BackupFormat {
                 checkpoints: checkpoints,
                 counters: counters,
                 counterEvents: counterEvents,
-                details: details
                 details: details,
                 reminders: reminders
             ),
