@@ -381,7 +381,7 @@ final class ProjectLibraryTests: XCTestCase {
             let summary = try XCTUnwrap(reopened.librarySummaries().first)
             XCTAssertEqual(summary.status, .archived)
             XCTAssertEqual(summary.lastWorkedAt, date)
-            XCTAssertEqual(try ModelContext(reopened.container).fetch(FetchDescriptor<StoredStoreInfo>()).first?.schemaVersion, 8)
+            XCTAssertEqual(try ModelContext(reopened.container).fetch(FetchDescriptor<StoredStoreInfo>()).first?.schemaVersion, RowStoreFactory.schemaVersion)
         }
     }
 
