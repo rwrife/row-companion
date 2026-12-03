@@ -21,6 +21,7 @@ local-data/
 *.sqlite-shm
 *.sqlite-wal
 # Editor / temporary outputs
+.worktrees/
 .vscode/
 .idea/
 *.tmp
