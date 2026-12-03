@@ -43,6 +43,7 @@ Not MVP: automatic stitch recognition, pattern generation, OCR, audio/voice cont
 - Respect pattern copyright: bundle only original test patterns. Default progress-only export omits PDFs; full backup explicitly asks to include originals and warns that it may contain licensed/private material.
 - Versioned JSON progress export and user-owned folder backup (manifest + optional PDF copies). Validate hashes, sizes, paths, schema, and row-event consistency before restore. No archive parser required in MVP. Import creates new IDs with a preview; failures leave existing data unchanged. No silent merge.
 - Project deletion confirms loss and removes app-owned PDFs; user-exported files and OS/device backups remain outside the app's deletion control. Explain OS backups separately from app-cloud-sync behavior; do not promise secure erasure.
+- Optional iCloud sync (issue #21) is not implemented or enabled. The repository is local-only until explicit opt-in work passes migration, conflict, account, retry, quota, and multi-device acceptance; CloudKit is disabled and no sync entitlement is active.
 - Accessibility: VoiceOver labels and completed-versus-next row announcements, Dynamic Type including accessibility sizes, 44-point minimum targets, non-color status, Reduce Motion, keyboard/Switch Control operation, and no mandatory gestures. Image-only PDFs are not inherently accessible; editable text notes are the fallback, not an OCR claim.
 
 ## Development quickstart
