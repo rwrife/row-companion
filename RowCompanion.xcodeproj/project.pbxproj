@@ -53,6 +53,9 @@
 		F10000000000000000000015 /* ProjectDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000015 /* ProjectDetails.swift */; };
 		F10000000000000000000016 /* DetailsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000016 /* DetailsRepository.swift */; };
 		F10000000000000000000017 /* ProjectDetailsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000017 /* ProjectDetailsTests.swift */; };
+		F10000000000000000000018 /* SyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000018 /* SyncModels.swift */; };
+		F10000000000000000000019 /* SyncPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000019 /* SyncPolicy.swift */; };
+		F1000000000000000000001A /* SyncPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1000000000000000000001A /* SyncPolicyTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -122,6 +125,9 @@
 		E10000000000000000000015 /* ProjectDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectDetails.swift; sourceTree = "<group>"; };
 		E10000000000000000000016 /* DetailsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsRepository.swift; sourceTree = "<group>"; };
 		E10000000000000000000017 /* ProjectDetailsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectDetailsTests.swift; sourceTree = "<group>"; };
+		E10000000000000000000018 /* SyncModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncModels.swift; sourceTree = "<group>"; };
+		E10000000000000000000019 /* SyncPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncPolicy.swift; sourceTree = "<group>"; };
+		E1000000000000000000001A /* SyncPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncPolicyTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -197,6 +203,7 @@
 				E10000000000000000000011 /* CheckpointPersistenceTests.swift */,
 				E10000000000000000000014 /* CounterTests.swift */,
 				E10000000000000000000017 /* ProjectDetailsTests.swift */,
+				E1000000000000000000001A /* SyncPolicyTests.swift */,
 				E30000000000000000000008 /* ViewportClampTests.swift */,
 				E30000000000000000000009 /* PDFImportTests.swift */,
 				E3000000000000000000000A /* ReferenceStateTests.swift */,
@@ -228,6 +235,8 @@
 				E1000000000000000000000E /* CheckpointModels.swift */,
 				E10000000000000000000012 /* CounterModels.swift */,
 				E10000000000000000000015 /* ProjectDetails.swift */,
+				E10000000000000000000018 /* SyncModels.swift */,
+				E10000000000000000000019 /* SyncPolicy.swift */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -436,6 +445,8 @@
 				F10000000000000000000013 /* CounterRepository.swift in Sources */,
 				F10000000000000000000015 /* ProjectDetails.swift in Sources */,
 				F10000000000000000000016 /* DetailsRepository.swift in Sources */,
+				F10000000000000000000018 /* SyncModels.swift in Sources */,
+				F10000000000000000000019 /* SyncPolicy.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -453,6 +464,7 @@
 				F10000000000000000000011 /* CheckpointPersistenceTests.swift in Sources */,
 				F10000000000000000000014 /* CounterTests.swift in Sources */,
 				F10000000000000000000017 /* ProjectDetailsTests.swift in Sources */,
+				F1000000000000000000001A /* SyncPolicyTests.swift in Sources */,
 				F30000000000000000000008 /* ViewportClampTests.swift in Sources */,
 				F30000000000000000000009 /* PDFImportTests.swift in Sources */,
 				F3000000000000000000000A /* ReferenceStateTests.swift in Sources */,

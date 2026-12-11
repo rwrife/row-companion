@@ -82,3 +82,24 @@ and defaults to fresh progress. Native disk-store and UI regression tests cover
 migration, independence, rollback, search, rename, status and deletion. macOS CI
 and real-device accessibility evidence remain required; host checks are not
 native acceptance.
+
+### Issue #21 — optional iCloud sync foundation
+
+Issue #21 remains gated on merge of the durable workspace-resume work (#13) and
+real iCloud/device evidence. Its initial infrastructure contract is default-off:
+local-only remains the migration-safe preference and no CloudKit framework,
+entitlement, network client, account, or entitlement is enabled.
+
+Sync operations carry a stable UUID, entity identity, base revision, mutation
+kind, payload, and creation time. Re-delivery is deduplicated by operation UUID;
+row-history reconciliation unions known event IDs and rejects divergent offline
+branches instead of summing counts or silently discarding progress. Account,
+network, quota, retry, and unresolved-conflict states are represented explicitly
+and visible status remains an implementation requirement rather than an inferred
+local save success.
+
+Before iCloud can be enabled, the app must define migration, opt-in/out,
+sign-out, unavailable-account, quota, transfer retry, deletion, undo, and
+schema-difference behavior; enable CloudKit entitlements and privacy declarations;
+and pass multi-device and interrupted-transfer evidence. The foundation in this
+PR is not a claim that those gates are complete.
