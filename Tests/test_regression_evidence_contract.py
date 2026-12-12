@@ -31,6 +31,7 @@ class RegressionEvidenceContractTests(unittest.TestCase):
         source = "\n".join(
             path.read_text()
             for path in (ROOT / "RowCompanion").rglob("*.swift")
+            if path.name != "CloudKitSyncTransport.swift"
         )
         for forbidden in (
             "import Network",
@@ -43,7 +44,7 @@ class RegressionEvidenceContractTests(unittest.TestCase):
 
         project = (ROOT / "RowCompanion.xcodeproj/project.pbxproj").read_text()
         self.assertNotIn("com.apple.developer.icloud", project)
-        self.assertNotIn("CloudKit", project)
+        self.assertNotIn("CODE_SIGN_ENTITLEMENTS", project)
 
     def test_physical_device_evidence_record_is_explicit_not_inferred(self):
         verification = (ROOT / "Docs/VERIFICATION.md").read_text()

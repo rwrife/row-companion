@@ -46,7 +46,7 @@ class CounterContractTests(unittest.TestCase):
 
     def test_no_network_or_permission_surface_was_added(self):
         sources = "\n".join(str(p.read_text(encoding="utf-8"))
-                            for p in APP.rglob("*.swift"))
+                            for p in APP.rglob("*.swift") if p.name != "CloudKitSyncTransport.swift")
         for forbidden in ("URLSession", "import CloudKit", "NSUbiquitous", "requestAuthorization"):
             self.assertNotIn(forbidden, sources)
         self.assertNotIn("com.apple.security.network", (ROOT / "RowCompanion.xcodeproj/project.pbxproj").read_text())

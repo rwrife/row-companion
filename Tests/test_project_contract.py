@@ -26,7 +26,8 @@ class ProjectContractTests(unittest.TestCase):
             self.assertEqual(len(list(ROOT.glob('*/' + source))), 1)
         self.assertIn('SWIFT_VERSION = 6.0', project)
         self.assertIn('IPHONEOS_DEPLOYMENT_TARGET = 26.0', project)
-        self.assertNotIn('CloudKit', project)
+        self.assertNotIn('com.apple.developer.icloud', project)
+        self.assertNotIn('CODE_SIGN_ENTITLEMENTS', project)
         self.assertNotIn('XCRemoteSwiftPackageReference', project)
 
     def test_ci_wires_native_commands_and_does_not_upload_raw_bundles(self):

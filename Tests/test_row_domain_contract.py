@@ -47,7 +47,7 @@ class RowDomainContractTests(unittest.TestCase):
         text = (APP / 'Persistence' / 'RowStoreFactory.swift').read_text()
         self.assertIn('cloudKitDatabase: .none', text)
         project = (ROOT / 'RowCompanion.xcodeproj/project.pbxproj').read_text()
-        self.assertNotIn('CloudKit', project)
+        self.assertNotIn('com.apple.developer.icloud', project)
 
     def test_repository_rolls_back_on_save_fault(self):
         text = (APP / 'Persistence' / 'RowRepository.swift').read_text()

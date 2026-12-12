@@ -42,6 +42,16 @@ class SyncContractTests(unittest.TestCase):
         self.assertIn('Neither branch is ever summed', policy)
         self.assertIn('return .conflict', policy)
 
+    def test_backend_is_wired_but_not_activated(self):
+        project = (ROOT / 'RowCompanion.xcodeproj/project.pbxproj').read_text()
+        for name in ('SyncBackend.swift', 'CloudKitSyncTransport.swift', 'SyncBackendTests.swift'):
+            self.assertIn(f'path = {name}', project)
+            self.assertIn(f'{name} in Sources', project)
+        sources = [p for p in APP.rglob('*.swift') if p.name != 'CloudKitSyncTransport.swift']
+        self.assertFalse(any('CloudKitSyncTransport(' in p.read_text() for p in sources))
+        self.assertIn('preference: SyncPreference = .localOnly',
+                      (APP / 'Domain' / 'SyncBackend.swift').read_text())
+
 
 if __name__ == '__main__':
     unittest.main()
