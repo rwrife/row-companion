@@ -24,3 +24,11 @@ Captured on iPhone 11 Pro Max / iOS 26.5 with Xcode 27.0 (27A266a). Simulator bu
 Apple's accepted 6.5-inch screenshot dimensions: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
 
 The description intentionally excludes planned backup/restore, cloud sync, and automatic stitch detection. Recheck the listing against the final release build before submission.
+
+## Release package
+
+Issue #7 uses a manual, approval-gated `.github/workflows/release.yml` job. It requires repository environment approval and the exact secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, and `ASC_TEAM_ID`. `ASC_TEAM_ID` is the signing team, not an API account identifier.
+
+The workflow fails closed unless the pinned Xcode toolchain, bundle ID, app record, API key, distribution signing inventory, provisioning inventory, signed archive, exact IPA, upload, and exact build processing succeed. It never publishes the private key, ExportOptions credentials, raw xcarchive, or provisioning/profile contents.
+
+Store submission remains blocked until real signed archive/upload evidence, exact TestFlight processing, App Store agreements/certificates/profiles, physical-device evidence, and manual App Store approval are complete.
