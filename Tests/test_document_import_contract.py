@@ -68,6 +68,13 @@ class DocumentImportContractTests(unittest.TestCase):
         self.assertNotIn('openURL', text)
         self.assertIn('never installs link/URL handling', ' '.join(text.split()))
 
+    def test_picker_cancellation_journey_reopens_without_import(self):
+        smoke = (ROOT / 'RowCompanionUITests' / 'RowCompanionUITests.swift').read_text()
+        self.assertIn('func testCancelPatternPickerKeepsProjectAndAllowsRetry()', smoke)
+        self.assertIn('menu.importPDF', smoke)
+        self.assertIn('No pattern attached', smoke)
+        self.assertIn('app.launchArguments = []', smoke)
+
     def test_ui_test_journey_targets_workspace_controls(self):
         smoke = (ROOT / 'RowCompanionUITests' / 'RowCompanionUITests.swift').read_text()
         for identifier in ('control.completeRow', 'control.undo', 'row.completed',
@@ -79,6 +86,14 @@ class DocumentImportContractTests(unittest.TestCase):
             self.assertIn(identifier, layout_text)
         self.assertIn('workspace.title', app_text)
         self.assertIn('workspace.status', app_text)
+
+    def test_import_tests_cover_page_limit_and_retry(self):
+        tests_text = (ROOT / 'RowCompanionTests' / 'PDFImportTests.swift').read_text()
+        self.assertIn('testRejectsDocumentAbovePageLimitWithoutLeavingBytes', tests_text)
+        self.assertIn('testImportRetryAfterInjectedStorageFailureKeepsOnlySuccessfulDocument', tests_text)
+        self.assertIn('testPickerCancellationHasNoRepositoryPath', tests_text)
+        # zero-page evidence: fixture helper yields 1 page, recorded explicitly
+        self.assertIn('testGeneratedZeroPageFixtureActuallyYieldsOnePage', tests_text)
 
 
     def test_import_tests_cover_zero_page_rejection(self):
