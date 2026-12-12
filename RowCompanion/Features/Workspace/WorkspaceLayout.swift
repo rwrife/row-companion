@@ -364,6 +364,9 @@ private struct ControlPane: View {
         }
         .sheet(isPresented: $showDetailsEditor) {
             DetailsEditor(isPresented: $showDetailsEditor)
+        }
+    }
+
     /// PDF annotations and bookmarks (issue #17). Fully operable via
     /// accessible buttons: no required touch gestures on the PDF canvas.
     private func annotationsSection() -> some View {

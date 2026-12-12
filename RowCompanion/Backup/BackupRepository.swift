@@ -134,7 +134,7 @@ extension RowRepository {
             checkpoints: checkpoints,
             counters: counters,
             counterEvents: counterEvents,
-            details: details
+            details: details,
             annotations: annotations
         )
     }
@@ -217,6 +217,7 @@ extension RowRepository {
         }
         for entry in manifest.details {
             context.insert(StoredProjectDetails(ownerID: entry.ownerID, isPieceOverride: entry.isPieceOverride, details: entry.value))
+        }
         for item in manifest.annotations {
             context.insert(StoredDocumentAnnotation(DocumentAnnotation(
                 id: item.id, documentID: item.documentID, kind: item.kind,
