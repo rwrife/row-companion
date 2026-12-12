@@ -30,14 +30,16 @@ public enum RowStoreFactory {
     /// v8 is reserved for the in-flight workspace-session model (issue #13);
     /// gaps are safe because the reader gate only rejects newer-than-known
     /// stamps. v9 adds `StoredProjectDetails` (issue #20) additively — legacy
-    /// projects read as empty details.
+    /// projects read as empty details. v8 adds project-document annotations
+    /// without changing legacy entities.
     public static let schemaVersion = 9
 
     public static var schema: Schema {
         Schema([StoredProject.self, StoredPiece.self, StoredRowEvent.self, StoredStoreInfo.self,
                 StoredPatternDocument.self, StoredReferenceState.self,
                 StoredShapingReminder.self, StoredProgressCheckpoint.self, StoredLibraryEntry.self,
-                StoredNamedCounter.self, StoredCounterEvent.self, StoredProjectDetails.self])
+                StoredNamedCounter.self, StoredCounterEvent.self, StoredProjectDetails.self,
+                StoredDocumentAnnotation.self])
     }
 
     /// Local, non-mirrored configuration for the given store URL.
