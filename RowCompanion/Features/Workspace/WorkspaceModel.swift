@@ -426,6 +426,8 @@ public final class WorkspaceModel {
             try repository.setDetails(details, forPiece: pieceID)
             loadDetails()
         } catch { reportPersist(error); loadDetails() }
+    }
+
     // MARK: - Document annotations (issue #17; no row actions)
 
     public func loadAnnotations() {
