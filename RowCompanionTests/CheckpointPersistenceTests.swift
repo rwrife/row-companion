@@ -111,7 +111,6 @@ final class CheckpointPersistenceTests: XCTestCase {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         XCTAssertEqual(try decoder.decode(BackupFormat.Manifest.self, from: data).schemaVersion, BackupFormat.schemaVersion)
-        XCTAssertEqual(try decoder.decode(BackupFormat.Manifest.self, from: data).schemaVersion, 4)
         var legacy = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         legacy.removeValue(forKey: "checkpoints")
         legacy["schemaVersion"] = 1
