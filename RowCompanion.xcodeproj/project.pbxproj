@@ -34,6 +34,7 @@
 		F3000000000000000000000C /* WorkspaceArrangement.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000000C /* WorkspaceArrangement.swift */; };
 		F3000000000000000000000D /* WorkspaceArrangementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3000000000000000000000D /* WorkspaceArrangementTests.swift */; };
 		F90000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E90000000000000000000001 /* Assets.xcassets */; };
+		F90000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E90000000000000000000002 /* PrivacyInfo.xcprivacy */; };
 		F40000000000000000000001 /* BackupFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = E40000000000000000000001 /* BackupFormat.swift */; };
 		F40000000000000000000002 /* BackupRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E40000000000000000000002 /* BackupRepository.swift */; };
 		F40000000000000000000003 /* BackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E40000000000000000000003 /* BackupService.swift */; };
@@ -106,6 +107,7 @@
 		E3000000000000000000000C /* WorkspaceArrangement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceArrangement.swift; sourceTree = "<group>"; };
 		E3000000000000000000000D /* WorkspaceArrangementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceArrangementTests.swift; sourceTree = "<group>"; };
 		E90000000000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E90000000000000000000002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E40000000000000000000001 /* BackupFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupFormat.swift; sourceTree = "<group>"; };
 		E40000000000000000000002 /* BackupRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupRepository.swift; sourceTree = "<group>"; };
 		E40000000000000000000003 /* BackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupService.swift; sourceTree = "<group>"; };
@@ -179,6 +181,7 @@
 			isa = PBXGroup;
 			children = (
 				E90000000000000000000001 /* Assets.xcassets */,
+				E90000000000000000000002 /* PrivacyInfo.xcprivacy */,
 				E00000000000000000000004 /* RowCompanionApp.swift */,
 				E00000000000000000000005 /* ContentView.swift */,
 				D10000000000000000000001 /* Domain */,
@@ -392,6 +395,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F90000000000000000000001 /* Assets.xcassets in Resources */,
+				F90000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
